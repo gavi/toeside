@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Toeside</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="canonical" href="https://gavi.github.io/toeside/">
+<meta name="description" content="Ride a longboard down three real San Francisco Bay Area roads, in your browser. Lean your phone to steer, or use the arrow keys.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Toeside">
+<meta property="og:title" content="Toeside">
+<meta property="og:description" content="Ride a longboard down three real San Francisco Bay Area roads, in your browser. Lean your phone to steer, or use the arrow keys.">
+<meta property="og:url" content="https://gavi.github.io/toeside/">
+<meta property="og:image" content="https://gavi.github.io/toeside/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A longboarder in a tuck on a coastal road, under the Golden Gate Bridge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Toeside">
+<meta name="twitter:description" content="Ride a longboard down three real San Francisco Bay Area roads, in your browser. Lean your phone to steer, or use the arrow keys.">
+<meta name="twitter:image" content="https://gavi.github.io/toeside/cover.jpg">
+<meta name="theme-color" content="#12171e">
+<link rel="stylesheet" href="style.css?v=71823131">
+</head>
+<body>
+<div id="stage">
+  <canvas id="view" role="img" aria-label="The road ahead"></canvas>
+  <div id="veil" aria-hidden="true"></div>
+  <div id="tuckpad" class="pad" aria-hidden="true"><span id="tuckword">Lean forward or hold to tuck</span></div>
+  <div id="slidepad" class="pad right" aria-hidden="true"><span id="slideword">Hold to slide</span></div>
+  <div id="stick" aria-hidden="true" hidden><i></i></div>
+  <div id="hud" hidden>
+    <div id="speed"><b>0</b> mph</div>
+    <div id="clock">0.0</div>
+    <div id="meter" aria-hidden="true"><i></i></div>
+    <div id="board" hidden></div>
+    <button id="pause">Pause</button>
+  </div>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="note" role="status"></div>
+  <div id="facts"></div>
+  <section id="menu" aria-label="Choose a road">
+    <div id="hero" aria-hidden="true"></div>
+    <header><h1 id="name" tabindex="-1">Toeside</h1>
+      <button id="about" class="round" aria-label="How to ride"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.2a3 3 0 1 1 4.6 2.5c-1 .7-1.6 1.2-1.6 2.5"/><path d="M12 17.6v.1"/></svg></button>
+      <button id="gear" class="round" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8m5 0h3M4 16h3m5 0h8"/><circle cx="14.5" cy="8" r="2.4"/><circle cx="9.5" cy="16" r="2.4"/></svg></button>
+    </header>
+    <div class="low">
+      <div id="road" aria-live="polite"><h2 id="roadname">&nbsp;</h2><p id="roadwhere">&nbsp;</p><p id="roadnums">&nbsp;</p></div>
+      <div class="pick">
+        <div id="cards" role="group" aria-label="Roads"></div>
+        <div class="set" id="steer" hidden><span>Steer by</span><span class="row seg" data-set="by" role="group" aria-label="Steer by"><button data-v='"tilt"'>Tilting</button><button data-v='"thumb"'>Thumb</button></span></div>
+        <div class="act"><button id="start" class="big loading"><i style="transform:scaleX(0)"></i><span>Loading</span></button><button id="race" class="big glass" hidden>Race</button></div>
+        <p id="hint" role="status" hidden></p>
+      </div>
+    </div>
+  </section>
+  <section id="panel" hidden>
+    <div class="col" id="main">
+      <h2 id="title" tabindex="-1"></h2>
+      <p id="result" hidden></p>
+      <ol id="table" hidden></ol>
+      <p id="lead" hidden></p>
+      <div id="feel" hidden>
+        <p>How did the steering feel?</p>
+        <div class="row"><button data-feel="good">Good</button><button data-feel="late">Late</button><button data-feel="twitchy">Twitchy</button><button data-feel="weak">Weak</button><button data-feel="queasy">Queasy</button></div>
+      </div>
+      <button id="go" class="big">Start</button><button id="again" class="big glass" hidden>Start over</button>
+      <div class="pair"><button id="leave" class="big glass">Roads</button><button id="tuning" class="big glass">Settings</button></div>
+    </div>
+    <div class="col" id="tune" hidden>
+      <header><h2>Settings</h2><button class="done">Done</button></header>
+      <div class="set" id="byrow"><span>Steer by</span><span class="row seg" data-set="by" role="group" aria-label="Steer by"><button data-v='"tilt"'>Tilting</button><button data-v='"thumb"'>Thumb</button></span></div>
+      <p id="bywhy">Thumb is better on a train or a bus, which tilts the phone by itself.</p>
+      <div class="set"><span>Steering</span><span class="row seg" data-set="full" role="group" aria-label="Steering"><button data-v='32'>Calm</button><button data-v='24'>Normal</button><button data-v='18'>Quick</button></span></div>
+      <div class="set"><span>Horizon</span><span class="row seg" data-set="horizon" role="group" aria-label="Horizon"><button data-v='1'>Level</button><button data-v='0.5'>Half</button><button data-v='0'>With phone</button></span></div>
+      <div class="set"><span>Traffic</span><span class="row seg" data-set="cars" role="group" aria-label="Traffic"><button data-v='true'>On</button><button data-v='false'>Off</button></span></div>
+      <div class="set"><span>Sound</span><span class="row seg" data-set="sound" role="group" aria-label="Sound"><button data-v='true'>On</button><button data-v='false'>Off</button></span></div>
+      <div class="set"><span>Riding tips</span><span class="row seg" data-set="teach" role="group" aria-label="Riding tips"><button data-v='true'>On</button><button data-v='false'>Off</button></span></div>
+      <details id="fine"><summary>Fine tuning, only in test builds</summary>
+      <label>Full steer at <output id="fullOut"></output><input id="full" type="range" min="12" max="45" step="1"></label>
+      <label>Full tuck, leaning forward <output id="fwdOut"></output><input id="fwd" type="range" min="8" max="35" step="1"></label>
+      <label>Foot brake, leaning back <output id="backOut"></output><input id="back" type="range" min="8" max="30" step="1"></label>
+      <label>Rest in the middle <output id="deadOut"></output><input id="dead" type="range" min="0" max="5" step="0.5"></label>
+      <label>Smoothing <output id="calmOut"></output><input id="calm" type="range" min="1" max="8" step="1"></label>
+      <label>Steering help <output id="helpOut"></output><input id="help" type="range" min="0" max="0.6" step="0.1"></label>
+      <div class="row"><button id="flip">Swap left and right</button><button id="reset">Reset</button></div>
+      </details>
+    </div>
+    <div class="col" id="info" hidden>
+      <header><h2>How to ride</h2><button class="done">Done</button></header>
+      <p id="how"></p>
+      <p>Cars come up the hill in the left lane, so stay right of the line. The gravel at the edge is loose.</p>
+      <h3>Where the roads come from</h3>
+      <p id="credits"></p>
+      <p>A game by ObjectGraph.</p>
+      <p id="phone" hidden></p>
+    </div>
+  </section>
+</div>
+<script>
+(function(){var id='golden-gate',q=/[?&]place=([a-z-]+)/.exec(location.search);try{id=q&&q[1]||localStorage.getItem('downhill-place')||id}catch(e){}if(!/^(golden-gate|twin-peaks|hyde)$/.test(id))return;
+var i=new Image(),h=document.getElementById('hero');i.alt='';i.src=h.dataset.now='pictures/'+id+(innerHeight>innerWidth?'-tall':'-wide')+'.jpg';h.appendChild(i)})();
+</script>
+<script type="module" src="main.js?v=5c662014"></script>
+</body>
+</html>
