@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Ride a longboard down three real San Francisco Bay Area roads, in your browser. Lean your phone to steer, or use the arrow keys.">
 <meta name="twitter:image" content="https://gavi.github.io/toeside/cover.jpg">
 <meta name="theme-color" content="#12171e">
-<link rel="stylesheet" href="style.css?v=71823131">
+<link rel="stylesheet" href="style.css?v=bccb3d15">
 </head>
 <body>
 <div id="stage">
@@ -73,6 +73,25 @@
       <button id="go" class="big">Start</button><button id="again" class="big glass" hidden>Start over</button>
       <div class="pair"><button id="leave" class="big glass">Roads</button><button id="tuning" class="big glass">Settings</button></div>
     </div>
+    <div class="col" id="room" hidden>
+      <header><h2 id="roomtitle" tabindex="-1">Race a friend</h2><button class="done" id="roomout">Close</button></header>
+      <p id="roomsay" role="status"></p>
+      <div id="roomask">
+        <label class="field"><span>Your name</span><input id="roomname" maxlength="14" autocomplete="nickname" spellcheck="false" placeholder="Rider"></label>
+        <button id="roomnew" class="big">Open a room</button>
+        <form id="roomjoin" class="field"><input id="roomcode" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code or link" placeholder="Room code or link"><button id="roomenter">Join</button></form>
+      </div>
+      <div id="roomin" hidden>
+        <div id="invite"><p id="roomword"></p>
+          <div class="pair"><button id="roomshare" class="big glass">Share link</button><button id="roomcopy" class="big glass">Copy link</button></div>
+          <input id="roomlink" readonly hidden aria-label="Link to this room"></div>
+        <ul id="riders"></ul>
+        <span class="row seg" id="roomroads" role="group" aria-label="Road"></span>
+        <button id="roomgo" class="big">Start the race</button>
+      </div>
+      <button id="roomagain" class="big" hidden>Try again</button>
+      <p id="roomnote">The browsers connect to each other, so the others in a room can see your IP address. Invite people you know.</p>
+    </div>
     <div class="col" id="tune" hidden>
       <header><h2>Settings</h2><button class="done">Done</button></header>
       <div class="set" id="byrow"><span>Steer by</span><span class="row seg" data-set="by" role="group" aria-label="Steer by"><button data-v='"tilt"'>Tilting</button><button data-v='"thumb"'>Thumb</button></span></div>
@@ -107,6 +126,6 @@
 (function(){var id='golden-gate',q=/[?&]place=([a-z-]+)/.exec(location.search);try{id=q&&q[1]||localStorage.getItem('downhill-place')||id}catch(e){}if(!/^(golden-gate|twin-peaks|hyde)$/.test(id))return;
 var i=new Image(),h=document.getElementById('hero');i.alt='';i.src=h.dataset.now='pictures/'+id+(innerHeight>innerWidth?'-tall':'-wide')+'.jpg';h.appendChild(i)})();
 </script>
-<script type="module" src="main.js?v=9307eb68"></script>
+<script type="module" src="main.js?v=db1cd4c8"></script>
 </body>
 </html>

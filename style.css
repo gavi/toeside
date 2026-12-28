@@ -113,8 +113,27 @@ h1:focus,h2:focus{outline:none}
 .seg{flex-wrap:nowrap;gap:2px;padding:2px;border-radius:11px;background:#ffffff21}
 .seg button{min-height:34px;padding:4px 13px;border-radius:9px;background:none;font-size:calc(14px*var(--t,1))}
 .seg button.on{background:#fff}
+/* the room before a race on the web */
+input:not([type=range]){font:inherit;font-size:max(16px,1em);color:#fff;background:#ffffff1f;border:0;border-radius:12px;padding:9px 14px;min-height:46px;min-width:0;width:100%;-webkit-user-select:text;user-select:text;touch-action:auto}
+input::placeholder{color:#ffffff8c}
+#roomask,#roomin,#invite{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;align-items:center;gap:10px}
+.field span{flex:none}
+#invite .big{white-space:nowrap;padding:8px 14px}
+.field button{flex:none}
+#roomcode[hidden]+button{flex:1}
+#roomword{font-size:calc(34px*var(--t,1));font-weight:750;letter-spacing:.06em;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;-webkit-user-select:text;user-select:text}
+#riders{list-style:none;padding:0;font-size:calc(17px*var(--t,1))}
+#riders li{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff2e}
+#riders b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#riders .me b{font-weight:700}
+#riders span{flex:none;color:#ffffffb3}
+#roomroads{overflow:auto hidden}
+#roomroads button{flex:1;line-height:1.15}
+#roomroads button:disabled{opacity:.4}
+#roomnote{font-size:calc(13px*var(--t,1));line-height:1.35;color:#ffffffa6}
 #bywhy{font-size:calc(13px*var(--t,1));line-height:1.3;margin-top:-6px}
 summary{cursor:pointer;padding:6px 0;color:#ffffffb3}
 @media (max-height:430px){.low{grid-template-columns:minmax(0,1fr) minmax(0,340px)}.tile{min-height:66px}.pick{gap:10px}#road h2{font-size:calc(32px*var(--t,1))}}
-@media (max-height:430px){.col{gap:7px;max-width:520px}.col .big{min-height:44px}.col h2{font-size:calc(24px*var(--t,1))}}
+@media (max-height:430px){#roomask,#roomin,#invite{gap:7px}#invite{flex-direction:row;align-items:center}#invite .pair{flex:1}#roomword{font-size:24px}#riders li{padding:5px 0}.col{gap:7px;max-width:520px}.col .big{min-height:44px}.col h2{font-size:calc(24px*var(--t,1))}}
 @media (prefers-reduced-motion:reduce){#hero img{animation:none}#hero img{transition:none}}
