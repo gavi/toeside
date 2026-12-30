@@ -1,6 +1,12 @@
 # Toeside
 
-Ride a longboard down three real roads around San Francisco, in your browser: **[gavi.github.io/toeside](https://gavi.github.io/toeside/)**
+Ride a longboard down real roads by San Francisco Bay and in Rio de Janeiro, in your browser: **[gavi.github.io/toeside](https://gavi.github.io/toeside/)**
+
+- **Under the Golden Gate:** Conzelman Road, Marin Headlands. 1.2 miles, 455 feet down.
+- **Twin Peaks:** from the top of San Francisco to Clayton Street. 1.1 miles, 485 feet down.
+- **Hyde Street:** Russian Hill to the bay. 0.7 miles, 21% at its steepest.
+- **Vidigal:** Avenida Presidente João Goulart, Rio de Janeiro, down the hill to the sea road. 1.1 miles, 585 feet down.
+
 
 - **Phone:** hold it sideways and lean it to steer, forward to tuck, back to brake with one foot. Hold the right side of the screen to slide. Or choose Thumb and steer without tilting.
 - **Computer:** arrow keys to steer, tuck and brake, Space to slide.
@@ -15,10 +21,19 @@ The browsers find each other through [PeerJS](https://peerjs.com) Cloud and then
 
 ## Where the roads come from
 
+Where the roads run and how steep they are is public survey data. The houses' colors and fronts, plants, cars, signs and light are ours; the streets do not look like this in life.
+
+San Francisco Bay:
+
 - Heights: U.S. Geological Survey, 3D Elevation Program
 - Road lines: U.S. Census Bureau TIGER/Line, from The National Map (USGS)
 - Streets, buildings and street trees: City and County of San Francisco, DataSF
 - Where trees stand: USDA aerial photography (NAIP)
+
+Rio de Janeiro:
+
+- Heights, streets, buildings, map sheets and where trees stand: Prefeitura da Cidade do Rio de Janeiro, Instituto Pereira Passos ([data.rio](https://www.data.rio)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this game
+- Hills across the bay: NASA, Shuttle Radar Topography Mission
 
 Inspired by Brandon Galang's Low Sun; none of its code, art or sound is used. Drawn with [three.js](https://threejs.org), connected with [PeerJS](https://peerjs.com) (both MIT license; see [licenses.txt](licenses.txt)).
 
