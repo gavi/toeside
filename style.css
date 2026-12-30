@@ -26,13 +26,16 @@ body{font:500 15px/1.4 -apple-system,system-ui,sans-serif;color:#1e2023;-webkit-
 #speed{position:absolute;left:max(20px,env(safe-area-inset-left));top:14px;font-size:15px;padding:5px 12px 6px;border-radius:12px;background:#ffffffb8;min-width:104px}
 #speed b{font-size:42px;line-height:1;font-weight:700;letter-spacing:-.02em}
 #clock{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:24px;font-weight:600;line-height:1.2;padding:3px 12px;border-radius:10px;background:#ffffffb8}
+/* a narrow window on an iPad: the buttons need the middle */
+.slim #clock{left:max(20px,env(safe-area-inset-left));top:84px;transform:none}
 #meter{position:absolute;left:50%;bottom:22px;width:180px;height:4px;margin-left:-90px;border-radius:2px;background:#1e202333}
 #meter i{position:absolute;left:50%;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#f26a3d}
 #meter.shaky i{background:#c8261b;box-shadow:0 0 0 calc(var(--wobble,0)*9px) #c8261b55}
 #tools{position:absolute;right:max(24px,env(safe-area-inset-right));top:16px;display:flex;align-items:center;gap:8px}
 #tools button{pointer-events:auto}
 #pause{color:#1e2023;background:#ffffffe0}
-#now{padding:4px 12px;border-radius:10px;font-size:14px;font-weight:600;color:#fff;background:#12171ea8}
+/* under the buttons: beside them it would lie over the clock on a phone */
+#now{position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;padding:4px 12px;border-radius:10px;font-size:14px;font-weight:600;color:#fff;background:#12171ee0}
 .mute .x,.mute.off .on,#next .x{display:none}
 .mute.off .x,#next.off .x{display:block}
 #note{position:absolute;left:50%;top:17%;transform:translateX(-50%);font-size:26px;font-weight:700;pointer-events:none;text-align:center;white-space:nowrap;padding:5px 16px;border-radius:12px;background:#ffffffc7}
