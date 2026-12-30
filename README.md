@@ -9,7 +9,8 @@ Ride a longboard down real roads by San Francisco Bay and in Rio de Janeiro, in 
 
 
 - **Phone:** hold it sideways and lean it to steer, forward to tuck, back to brake with one foot. Hold the right side of the screen to slide. Or choose Thumb and steer without tilting.
-- **Computer:** arrow keys to steer, tuck and brake, Space to slide.
+- **Computer:** arrow keys to steer, tuck and brake, Space to slide. Enter presses the orange button, M turns all sound off and on, N changes the music.
+- **Music:** off until you choose it, with the note button beside Pause or in the settings.
 
 Cars come up the hill in the left lane, so stay right of the line. Fast bends need a slide.
 
@@ -34,6 +35,16 @@ Rio de Janeiro:
 
 - Heights, streets, buildings, map sheets and where trees stand: Prefeitura da Cidade do Rio de Janeiro, Instituto Pereira Passos ([data.rio](https://www.data.rio)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this game
 - Hills across the bay: NASA, Shuttle Radar Topography Mission
+
+## Music
+
+Three tracks their makers gave away under [CC0](https://creativecommons.org/publicdomain/zero/1.0/):
+
+- [Windows Down](https://freemusicarchive.org/music/holiznacc0/lazy-summer-lofi-1/windows-downmp3/) by HoliznaCC0
+- [Final Hour](https://opengameart.org/content/final-hour) by isaiah658
+- [Bossa Town](https://opengameart.org/content/bossa-town) by KarateStudios
+
+All other sound is made by the game while you ride.
 
 Inspired by Brandon Galang's Low Sun; none of its code, art or sound is used. Drawn with [three.js](https://threejs.org), connected with [PeerJS](https://peerjs.com) (both MIT license; see [licenses.txt](licenses.txt)).
 
