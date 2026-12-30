@@ -137,3 +137,6 @@ summary{cursor:pointer;padding:6px 0;color:#ffffffb3}
 @media (max-height:430px){.low{grid-template-columns:minmax(0,1fr) minmax(0,340px)}.tile{min-height:66px}.pick{gap:10px}#road h2{font-size:calc(32px*var(--t,1))}}
 @media (max-height:430px){#roomask,#roomin,#invite{gap:7px}#invite{flex-direction:row;align-items:center}#invite .pair{flex:1}#roomword{font-size:24px}#riders li{padding:5px 0}.col{gap:7px;max-width:520px}.col .big{min-height:44px}.col h2{font-size:calc(24px*var(--t,1))}}
 @media (prefers-reduced-motion:reduce){#hero img{animation:none}#hero img{transition:none}}
+/* an iPad: the same controls, larger. The names over the riders stand where the picture says, so they only get larger letters */
+@media (pointer:coarse) and (min-width:740px) and (min-height:740px){#speed,#clock,#pause,#note,#board,#meter,.pad span,#menu header,.low,.col{zoom:1.3}#tags span{font-size:17px;padding:5px 9px}}
+@media (pointer:coarse) and (min-width:1000px) and (min-height:1000px){#speed,#clock,#pause,#note,#board,#meter,.pad span,#menu header,.low,.col{zoom:1.5}#tags span{font-size:19px}}
