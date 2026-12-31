@@ -8,9 +8,10 @@ Ride a longboard down real roads by San Francisco Bay and in Rio de Janeiro, in 
 - **Vidigal:** Avenida Presidente João Goulart, Rio de Janeiro, down the hill to the sea road. 1.1 miles, 585 feet down.
 
 
-- **Phone:** hold it sideways and lean it to steer, forward to tuck, back to brake with one foot. Hold the right side of the screen to slide. Or choose Thumb and steer without tilting.
+- **Phone:** hold it sideways, level and tipped back about halfway. Lean it left and right to steer, forward to tuck, back to brake with one foot, and hold Slide on the right to slide. If you hold it another way, press the round button beside Pause: that way is straight from then on. Or choose Thumb and steer without tilting.
 - **Computer:** arrow keys to steer, tuck and brake, Space to slide. Enter presses the orange button, M turns all sound off and on, N changes the music.
 - **Music:** off until you choose it, with the note button beside Pause or in the settings.
+- **Map:** the whole road at the top right, and how far it still is. Turn it off in the settings.
 
 Cars come up the hill in the left lane, so stay right of the line. Fast bends need a slide.
 

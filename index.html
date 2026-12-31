@@ -25,14 +25,14 @@
 <meta name="twitter:description" content="Ride a longboard down real roads by San Francisco Bay and in Rio de Janeiro, in your browser. Lean your phone to steer, or use the arrow keys.">
 <meta name="twitter:image" content="https://gavi.github.io/toeside/cover.jpg">
 <meta name="theme-color" content="#12171e">
-<link rel="stylesheet" href="style.css?v=4864bcee">
+<link rel="stylesheet" href="style.css?v=e4898513">
 </head>
 <body>
 <div id="stage">
   <canvas id="view" role="img" aria-label="The road ahead"></canvas>
   <div id="veil" aria-hidden="true"></div>
-  <div id="tuckpad" class="pad" aria-hidden="true"><span id="tuckword">Lean forward or hold to tuck</span></div>
-  <div id="slidepad" class="pad right" aria-hidden="true"><span id="slideword">Hold to slide</span></div>
+  <div id="tuckpad" class="pad" aria-hidden="true"><span id="tuckword">Tuck</span><span id="brakeword">Brake</span></div>
+  <div id="slidepad" class="pad right" aria-hidden="true"><span id="slideword">Slide</span></div>
   <div id="stick" aria-hidden="true" hidden><i></i></div>
   <div id="tags" aria-hidden="true"></div>
   <div id="hud" hidden>
@@ -40,7 +40,8 @@
     <div id="clock">0.0</div>
     <div id="meter" aria-hidden="true"><i></i></div>
     <div id="board" hidden></div>
-    <div id="tools"><span id="now" role="status" hidden></span><button class="round mute" aria-label="Mute all sound" title="Mute (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6v4.8h3.2L12 18.4V5.6L7.2 9.6z"/><path class="on" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/></svg></button><button id="next" class="round" aria-label="Next track" title="Next track (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 17.2V6.2l9-1.9v10.8"/><circle cx="7" cy="17.2" r="2.4"/><circle cx="16" cy="15.1" r="2.4"/><path class="x" d="M4 4l16 16"/></svg></button><button id="pause">Pause</button></div>
+    <div id="map" hidden><svg aria-hidden="true"></svg><span></span></div>
+    <div id="tools"><span id="now" role="status" hidden></span><button class="round mute" aria-label="Mute all sound" title="Mute (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6v4.8h3.2L12 18.4V5.6L7.2 9.6z"/><path class="on" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/></svg></button><button id="next" class="round" aria-label="Next track" title="Next track (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 17.2V6.2l9-1.9v10.8"/><circle cx="7" cy="17.2" r="2.4"/><circle cx="16" cy="15.1" r="2.4"/><path class="x" d="M4 4l16 16"/></svg></button><button id="center" class="round" aria-label="Straight ahead is how I hold it now" title="Center" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg></button><button id="pause">Pause</button></div>
   </div>
   <div id="note" role="status"></div>
   <div id="facts"></div>
@@ -57,6 +58,7 @@
         <div id="cards" role="group" aria-label="Roads"></div>
         <div class="set" id="steer" hidden><span>Steer by</span><span class="row seg" data-set="by" role="group" aria-label="Steer by"><button data-v='"tilt"'>Tilting</button><button data-v='"thumb"'>Thumb</button></span></div>
         <div class="act"><button id="start" class="big loading"><i style="transform:scaleX(0)"></i><span>Loading</span></button><button id="race" class="big glass" hidden>Race</button></div>
+        <div class="quick" role="img"></div>
         <p id="hint" role="status" hidden></p>
       </div>
     </div>
@@ -72,7 +74,8 @@
         <div class="row"><button data-feel="good">Good</button><button data-feel="late">Late</button><button data-feel="twitchy">Twitchy</button><button data-feel="weak">Weak</button><button data-feel="queasy">Queasy</button></div>
       </div>
       <button id="go" class="big">Start</button><button id="again" class="big glass" hidden>Start over</button>
-      <div class="pair"><button id="leave" class="big glass">Roads</button><button id="tuning" class="big glass">Settings</button></div>
+      <div class="pair"><button id="leave" class="big glass">Menu</button><button id="tuning" class="big glass">Settings</button></div>
+      <div id="help" class="quick" role="img" hidden></div>
     </div>
     <div class="col" id="room" hidden>
       <header><h2 id="roomtitle" tabindex="-1">Race a friend</h2><button class="done" id="roomout">Close</button></header>
@@ -97,9 +100,11 @@
       <header><h2>Settings</h2><button class="done">Done</button></header>
       <div class="set" id="byrow"><span>Steer by</span><span class="row seg" data-set="by" role="group" aria-label="Steer by"><button data-v='"tilt"'>Tilting</button><button data-v='"thumb"'>Thumb</button></span></div>
       <p id="bywhy">Thumb is better on a train or a bus, which tilts the <span class="device">phone</span> by itself.</p>
+      <div class="set" id="leanrow"><span>Tuck and brake</span><span class="row seg" data-set="tap" role="group" aria-label="Tuck and brake"><button data-v='false'>Leaning</button><button data-v='true'>Buttons</button></span></div>
       <div class="set"><span>Steering</span><span class="row seg" data-set="full" role="group" aria-label="Steering"><button data-v='32'>Calm</button><button data-v='24'>Normal</button><button data-v='18'>Quick</button></span></div>
       <div class="set"><span>Horizon</span><span class="row seg" data-set="horizon" role="group" aria-label="Horizon"><button data-v='1'>Level</button><button data-v='0.5'>Half</button><button data-v='0'>With <span class="device">phone</span></button></span></div>
       <div class="set"><span>Traffic</span><span class="row seg" data-set="cars" role="group" aria-label="Traffic"><button data-v='true'>On</button><button data-v='false'>Off</button></span></div>
+      <div class="set"><span>Map</span><span class="row seg" data-set="map" role="group" aria-label="Map"><button data-v='true'>On</button><button data-v='false'>Off</button></span></div>
       <div class="set"><span>Sound</span><span class="row seg" data-set="sound" role="group" aria-label="Sound"><button data-v='true'>On</button><button data-v='false'>Off</button></span></div>
       <div class="set" id="music"><span>Music</span><span class="row seg" data-set="music" role="group" aria-label="Music"><button data-v='"off"'>Off</button><button data-v='"windows-down"'>Lo-fi</button><button data-v='"final-hour"'>Jungle</button><button data-v='"bossa-town"'>Bossa</button></span></div>
       <p id="tune-by" hidden></p>
@@ -116,6 +121,7 @@
     </div>
     <div class="col" id="info" hidden>
       <header><h2>How to ride</h2><button class="done">Done</button></header>
+      <div class="quick" role="img"></div>
       <p id="how"></p>
       <p>Cars come up the hill in the left lane, so stay right of the line. The gravel at the edge is loose.</p>
       <h3>Where the roads come from</h3>
@@ -130,6 +136,6 @@
 (function(){var id='golden-gate',q=/[?&]place=([a-z-]+)/.exec(location.search);try{id=q&&q[1]||localStorage.getItem('downhill-place')||id}catch(e){}if(!/^(golden-gate|twin-peaks|hyde)$/.test(id))return;
 var i=new Image(),h=document.getElementById('hero');i.alt='';i.src=h.dataset.now='pictures/'+id+(innerHeight>innerWidth?'-tall':'-wide')+'.jpg';h.appendChild(i)})();
 </script>
-<script type="module" src="main.js?v=8a415ae5"></script>
+<script type="module" src="main.js?v=9deacd4e"></script>
 </body>
 </html>

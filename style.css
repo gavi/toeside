@@ -12,6 +12,7 @@ body{font:500 15px/1.4 -apple-system,system-ui,sans-serif;color:#1e2023;-webkit-
 .riding .pad span{opacity:.85}
 .pad span{background-image:linear-gradient(#f26a3d,#f26a3d);background-repeat:no-repeat;background-size:calc(var(--tuck,0)*100%) 100%}
 .pad.held span{background:#f26a3d;color:#1e1005;opacity:1}
+#brakeword{display:none}
 .pad.braking span{background:#1e2023;color:#fff;opacity:1}
 .pad.now span{font-size:22px;font-weight:700;padding:11px 18px;background:#1e2023;color:#fff;opacity:1}
 /* slide now: seen from the corner of the eye, so the whole side lights up and not only the word */
@@ -20,6 +21,14 @@ body{font:500 15px/1.4 -apple-system,system-ui,sans-serif;color:#1e2023;-webkit-
 .pad.right.cue.held::after{opacity:.35;animation:none}
 .pad.right.cue span{z-index:1;font-size:26px;font-weight:700;padding:12px 20px;background:#1e2023;color:#fff;opacity:1}
 @keyframes cue{from{opacity:.45}}
+/* buttons where the thumbs lie: Slide for whoever leans, Tuck and Brake too if he likes (.tap). The brake is well away from the tuck, or a thumb finds the wrong one */
+.buttons .pad.right span,.tap #tuckword,.tap #brakeword{display:flex;align-items:center;justify-content:center;width:88px;height:88px;padding:0;border-radius:50%;bottom:max(13%,env(safe-area-inset-bottom));font-size:16px;font-weight:700;background:#ffffffa6;color:#1e2023;box-shadow:0 0 0 2px #ffffffc7;text-align:center;line-height:1.15}
+.buttons .pad.right span{width:96px;height:96px}
+.tap #brakeword{bottom:calc(max(13%,env(safe-area-inset-bottom)) + 160px);width:80px;height:80px}
+.tap .pad.held #tuckword,.buttons .pad.right.held span{background:#f26a3d;color:#1e1005}
+.tap .pad.braking #brakeword,.tap .pad.now #brakeword{background:#1e2023;color:#fff}
+.tap .pad.now #brakeword{width:108px;height:108px;padding:0 18px;font-size:20px}
+.buttons .pad.right.cue span{width:128px;height:128px;padding:0 20px;font-size:24px;background:#1e2023;color:#fff}
 @media (prefers-reduced-motion:reduce){.pad.right.cue::after{animation:none}}
 #hud{position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
 /* on a plate of their own: in front of a dark wall or a tree dark numbers can not be read */
@@ -53,6 +62,25 @@ body{font:500 15px/1.4 -apple-system,system-ui,sans-serif;color:#1e2023;-webkit-
 #board i,#table i{font-style:normal;font-weight:700;width:1.1em;flex:none}
 #board b,#table b{font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px}
 #board .me b,#table .me b{font-weight:700}
+/* the road from above: a line with a dark rim, seen in front of the sky and of a dark wall alike, and nothing behind it that would hide the view */
+#map{position:absolute;right:max(24px,env(safe-area-inset-right));top:68px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+#map svg{display:block;overflow:visible}
+#map path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#map .rim{stroke:#12171e;stroke-opacity:.55;stroke-width:6.25}
+#map .way{stroke:#fff;stroke-width:3.25}
+#map .gone{stroke:#f26a3d;stroke-width:3.25}
+#map .end{stroke:#12171e;stroke-width:6;stroke-linecap:butt}
+#map .check{stroke:#fff;stroke-width:3;stroke-dasharray:3 3}
+#map circle{stroke:#12171e;stroke-width:1.5}
+#map .me{fill:#f26a3d;stroke:#fff;stroke-width:2.25}
+#map span{font-size:13px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:8px;background:#ffffffb8}
+#map span:empty{visibility:hidden}
+.racing #map{right:auto;left:max(20px,env(safe-area-inset-left));top:80px;align-items:flex-start}
+/* a phone's browser held sideways is low: the words go beside the map, so that both end above the sign to slide */
+@media (max-height:374px){#map{flex-direction:row-reverse;align-items:flex-end}.racing #map{flex-direction:row;align-items:flex-end}}
+/* a narrow window: the warnings in the middle reach that far, so it lies below them */
+.slim #map,.racing.slim #map{top:calc(17% + 60px)}
+.racing.tap #map{left:140px}
 #tags{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #tags span{position:absolute;left:0;top:0;font-size:13px;font-weight:600;line-height:1;padding:4px 7px;border-radius:7px;background:#ffffffc7;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;will-change:transform}
 #table{list-style:none;padding:0;font-size:calc(17px*var(--t,1));font-variant-numeric:tabular-nums}
@@ -97,6 +125,47 @@ h1:focus,h2:focus{outline:none}
 #start i{position:absolute;inset:0;background:#f26a3d;transform-origin:0 50%}
 #start.loading{background:#12171e99;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2b}
 #start span{position:relative;font-variant-numeric:tabular-nums}
+/* the small help: what the hands do, one picture after the other. It takes 7.2 s for all four, then it begins again */
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:2px;font-size:calc(12.5px*var(--t,1));line-height:1.2;font-weight:600;text-align:center;color:#ffffffe6}
+.quick:empty{height:49px}
+@media (pointer:coarse){.quick:empty{height:57px}}
+.quick>span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.art{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;width:60px;height:38px;font-style:normal}
+.art>svg{position:absolute;inset:0;overflow:visible}
+.art svg{fill:none;stroke:#f26a3d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.slab{position:relative;flex:none;box-sizing:content-box;width:var(--wide);height:var(--high);border:2px solid #fff;border-radius:5px;background:#ffffff1f;overflow:hidden}
+.lean .steer .slab,.tilt .steer .slab{top:4px;transform:rotate(-12deg);animation:rock 7.2s ease-in-out infinite}
+.lean .tuck .slab{top:5px;transform:perspective(74px) rotateX(46deg);animation:away 7.2s ease-in-out 1.8s infinite}
+.lean .brake .slab{top:-5px;transform:perspective(74px) rotateX(-46deg);animation:nigh 7.2s ease-in-out 3.6s infinite}
+.spot{position:absolute;width:8px;height:8px;border-radius:50%;background:#f26a3d}
+.spot.right{right:2px;bottom:2px;animation:press 7.2s ease-in-out 5.4s infinite}
+.spot.left{left:2px;bottom:1px;animation:press 7.2s ease-in-out 1.8s infinite}
+.spot.high{bottom:auto;top:1px;animation-delay:3.6s}
+/* steering with a thumb: the stick lies where it came down, and the dot goes where he pushes it */
+.thumb .slab{width:calc(var(--wide)*1.1);height:calc(var(--high)*1.1)}
+.thumb .slab::before{content:'';position:absolute;left:26%;top:50%;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:#ffffff4d}
+.thumb .slide .slab::before{display:none}
+.spot.stick{left:26%;top:50%;margin:-4px;animation:7.2s ease-in-out infinite}
+.steer .stick{transform:translateX(-5px);animation-name:sides}
+.tuck .stick{transform:translateY(-4px);animation-name:push;animation-delay:1.8s}
+.brake .stick{transform:translateY(4px);animation-name:pull;animation-delay:3.6s}
+.half{position:absolute;inset:0 0 0 50%;background:#f26a3d;animation:hold 7.2s ease-in-out 5.4s infinite}
+.quick kbd{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#12171e85;box-shadow:inset 0 0 0 1.5px #ffffffa6,inset 0 -3px 0 1px #ffffff40;font:600 12px/1 -apple-system,system-ui,sans-serif}
+.quick kbd svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.9}
+.quick kbd.long{width:62px}
+.quick kbd{animation:key 7.2s infinite}
+.steer kbd+kbd{animation-delay:.9s}.tuck kbd{animation-delay:1.8s}.brake kbd{animation-delay:3.6s}.slide kbd{animation-delay:5.4s}
+@media (prefers-reduced-motion:reduce){.quick *{animation:none!important}}
+.quick.keys .art{height:30px;width:auto}
+@keyframes rock{0%,25%,100%{transform:rotate(-12deg)}8%{transform:rotate(12deg)}17%{transform:rotate(-12deg)}}
+@keyframes away{0%,19%,100%{transform:perspective(74px) rotateX(46deg)}5%,8%{transform:perspective(74px) rotateX(0)}}
+@keyframes press{0%,20%,100%{transform:none}4%,15%{transform:scale(.62)}}
+@keyframes hold{0%,20%,100%{opacity:1}4%,15%{opacity:.5}}
+@keyframes sides{0%,25%,100%{transform:translateX(-5px)}8%{transform:translateX(5px)}17%{transform:translateX(-5px)}}
+@keyframes push{0%,19%,100%{transform:translateY(-4px)}5%,8%{transform:none}}
+@keyframes pull{0%,19%,100%{transform:translateY(4px)}5%,8%{transform:none}}
+@keyframes key{0%,12%,100%{background:#12171e85;color:#fff;transform:none}2%,10%{background:#f26a3d;color:#1e1005;transform:translateY(1.5px)}}
+@keyframes nigh{0%,19%,100%{transform:perspective(74px) rotateX(-46deg)}5%,8%{transform:perspective(74px) rotateX(0)}}
 #hint{font-size:calc(13px*var(--t,1));text-align:center;color:#ffffffc4}
 #hint.trouble{color:#fff;background:#7a2412e6;border-radius:12px;padding:9px 14px}
 .tall #menu{padding-left:20px;padding-right:20px}
@@ -113,7 +182,7 @@ h1:focus,h2:focus{outline:none}
 .high #panel.see{justify-content:center;align-items:safe flex-end;background:linear-gradient(#0f141b00 38%,#0f141bb0 66%)}
 .high #panel.see .col{max-width:440px}
 /* He has come off: nothing to steer, only something to see. */
-.falling #speed,.falling #clock,.falling #facts,.falling #meter,.falling #tuckpad,.falling #slidepad{opacity:0;transition:opacity .15s}
+.falling #speed,.falling #clock,.falling #facts,.falling #meter,.falling #map,.falling #tuckpad,.falling #slidepad{opacity:0;transition:opacity .15s}
 .falling #note{font-size:20px;top:auto;bottom:max(22px,env(safe-area-inset-bottom))}
 .col{width:100%;min-width:0;max-width:440px;display:flex;flex-direction:column;gap:11px}
 .col h2{font-size:calc(30px*var(--t,1))}
@@ -121,6 +190,7 @@ h1:focus,h2:focus{outline:none}
 .col p{color:#ffffffd1}
 #result{font-size:calc(18px*var(--t,1));font-weight:700;color:#fff}
 .pair{display:flex;gap:10px}
+.col .quick{margin:5px 0 2px}
 .row{display:flex;gap:7px;flex-wrap:wrap}
 .col header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2px}
 .done{color:#ff9a73;background:none;font-size:calc(17px*var(--t,1));padding-right:0}
@@ -155,5 +225,5 @@ summary{cursor:pointer;padding:6px 0;color:#ffffffb3}
 @media (max-height:430px){#roomask,#roomin,#invite{gap:7px}#invite{flex-direction:row;align-items:center}#invite .pair{flex:1}#roomword{font-size:24px}#riders li{padding:5px 0}.col{gap:7px;max-width:520px}.col .big{min-height:44px}.col h2{font-size:calc(24px*var(--t,1))}}
 @media (prefers-reduced-motion:reduce){#hero img{animation:none}#hero img{transition:none}}
 /* an iPad: the same controls, larger. The names over the riders stand where the picture says, so they only get larger letters */
-@media (pointer:coarse) and (min-width:740px) and (min-height:740px){#speed,#clock,#tools,#note,#board,#meter,.pad span,#menu header,.low,.col{zoom:1.3}#tags span{font-size:17px;padding:5px 9px}}
-@media (pointer:coarse) and (min-width:1000px) and (min-height:1000px){#speed,#clock,#tools,#note,#board,#meter,.pad span,#menu header,.low,.col{zoom:1.5}#tags span{font-size:19px}}
+@media (pointer:coarse) and (min-width:740px) and (min-height:740px){#speed,#clock,#tools,#note,#board,#map,#meter,.pad span,#menu header,.low,.col{zoom:1.3}#tags span{font-size:17px;padding:5px 9px}}
+@media (pointer:coarse) and (min-width:1000px) and (min-height:1000px){#speed,#clock,#tools,#note,#board,#map,#meter,.pad span,#menu header,.low,.col{zoom:1.5}#tags span{font-size:19px}}
